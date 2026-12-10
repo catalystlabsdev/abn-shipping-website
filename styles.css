@@ -330,7 +330,7 @@ section[id] { scroll-margin-top: 72px; }
 :focus-visible { outline: 2px solid var(--s-blue); outline-offset: 3px; }
 
 /* ── 404 ───────────────────────────────────────────────── */
-.lost { min-height: 100svh; display: grid; align-content: center; gap: 22px; padding: 120px 0 80px; }
+.lost { min-height: 100svh; display: grid; align-content: center; gap: 22px; padding-top: 120px; padding-bottom: 80px; }
 .lost .btn-primary { background: #fff; color: var(--navy); justify-self: start; }
 
 @media (max-width: 640px) {
