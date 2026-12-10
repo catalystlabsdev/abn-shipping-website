@@ -151,13 +151,13 @@ p { margin: 0; text-wrap: pretty; }
   color: #fff; overflow: hidden; background: var(--navy);
 }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; transform: scale(1.04); animation: drift 28s ease-in-out infinite alternate; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; transform: scale(1.04); animation: drift 28s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.2%, -1.5%, 0); } }
 @media (prefers-reduced-motion: reduce) { .hero-bg img { animation: none; } }
 .hero-shade {
   position: absolute; inset: 0; z-index: 1;
   background:
-    linear-gradient(180deg, rgba(11, 31, 58, .55) 0%, rgba(11, 31, 58, .15) 35%, rgba(11, 31, 58, .55) 70%, rgba(11, 31, 58, .92) 100%),
+    linear-gradient(180deg, rgba(11, 31, 58, .4) 0%, rgba(11, 31, 58, 0) 35%, rgba(11, 31, 58, .4) 72%, rgba(11, 31, 58, .92) 100%),
     linear-gradient(90deg, rgba(11, 31, 58, .6) 0%, rgba(11, 31, 58, 0) 60%);
 }
 .hero-chart { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .55; }
@@ -280,7 +280,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ── Photo band ─────────────────────────────────────────── */
 .photo-band { position: relative; min-height: 520px; display: grid; align-items: end; color: #fff; overflow: hidden; background: var(--navy); }
-.photo-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.photo-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 31, 58, .2), rgba(11, 31, 58, .88)); }
 .photo-band .container { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 64px; }
 .photo-band blockquote { margin: 0; font-family: var(--head); font-size: clamp(30px, 4.6vw, 60px); font-weight: 500; letter-spacing: -0.03em; max-width: 18ch; line-height: 1.04; }
