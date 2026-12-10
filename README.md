@@ -9,7 +9,7 @@ It is a single page with no build step. Edit the files at the repo root directly
 - `index.html` — the page.
 - `styles.css` — all styling.
 - `script.js` — page behaviour (nav, ticker prices, reveal).
-- `globe.js` — the turning night globe in the routes section: land dots, port lights, sea lanes and moving vessels, drawn on a canvas. Lanes and lights are plain lists of `[lon, lat]` at the top of the file. Land outlines load at runtime from Natural Earth data on the jsDelivr CDN; if that fails the globe still draws lanes and lights.
+- `globe.js` — the turning night globe in the routes section: land dots, port lights, sea lanes and moving vessels, drawn on a canvas. Visitors can drag it to rotate (a flick carries on), zoom with the buttons or a trackpad pinch, steer with the arrow keys and double-click to reset. Lanes and lights are plain lists of `[lon, lat]` at the top of the file. Land outlines load at runtime from Natural Earth data on the jsDelivr CDN; if that fails the globe still draws lanes and lights.
 - `404.html` — not-found page.
 - `assets/logo/` — ABN logo files.
 - `assets/fonts/` — Satoshi and General Sans (Fontshare licence). JetBrains Mono is loaded from Google Fonts.

@@ -1,8 +1,9 @@
 /* Routes: a slowly turning night-side globe with tankers under way on the
    main sea lanes. Land is drawn as a field of dots, ports as warm lights,
    lanes as faint lines and vessels as moving green points with a wake.
-   Canvas 2D only. Drag to turn. Renders a single still frame when the
-   visitor prefers reduced motion. */
+   Canvas 2D only. Drag to rotate (a flick keeps it spinning), pinch on a
+   trackpad or use the buttons to zoom, arrow keys when focused, double-click
+   to reset. Stays still, but remains draggable, under reduced motion. */
 (function () {
   var el = document.querySelector('.globe');
   if (!el) return;
@@ -151,14 +152,16 @@
   }
 
   // ── View ───────────────────────────────────────────────────────────────
-  var lon0 = 62, lat0 = 16;       // centre of view, degrees
-  var size = 0, dpr = 1, R = 0, cx = 0, cy = 0;
+  var HOME_LAT = 16, ZOOM_MAX = 2.8;
+  var lon0 = 62, lat0 = HOME_LAT; // centre of view, degrees
+  var zoom = 1, zoomTo = 1;       // 1 = whole globe; above that the disc becomes a porthole
+  var size = 0, dpr = 1, R = 0, Rz = 0, cx = 0, cy = 0;
   var sinL, cosL, sinP, cosP, px, py, pz;
 
   function project(x, y, z) {     // unit vector → screen; pz > 0 is the near side
     var t = x * cosL + y * sinL;
-    px = cx + R * (y * cosL - x * sinL);
-    py = cy - R * (z * cosP - t * sinP);
+    px = cx + Rz * (y * cosL - x * sinL);
+    py = cy - Rz * (z * cosP - t * sinP);
     pz = z * sinP + t * cosP;
   }
 
@@ -177,6 +180,8 @@
   function draw(t) {
     if (!size) return;
     var i, k, a, L, n, s, j;
+    Rz = R * zoom;
+    var zs = 0.55 + 0.45 * zoom; // marks grow a little as you zoom in
     sinL = Math.sin(lon0 * RAD); cosL = Math.cos(lon0 * RAD);
     sinP = Math.sin(lat0 * RAD); cosP = Math.cos(lat0 * RAD);
     ctx.clearRect(0, 0, size, size);
@@ -223,7 +228,7 @@
 
     // land, in three depth bands so the limb fades
     if (land) {
-      var d = Math.max(1.3, size / 400), bands = [[], [], []];
+      var d = Math.max(1.3, size / 400) * Math.pow(zoom, 0.85), bands = [[], [], []];
       for (i = 0; i < land.length; i += 3) {
         project(land[i], land[i + 1], land[i + 2]);
         if (pz <= 0.02) continue;
@@ -253,7 +258,7 @@
     ctx.stroke();
 
     // port lights
-    var lr = Math.max(1.3, size / 430);
+    var lr = Math.max(1.3, size / 430) * zs;
     for (i = 0; i < lights.length; i += 3) {
       project(lights[i], lights[i + 1], lights[i + 2]);
       if (pz <= 0.05) continue;
@@ -264,7 +269,7 @@
     }
 
     // vessels under way, each trailing a short wake
-    var sr = Math.max(1.7, size / 300), TAIL = 13;
+    var sr = Math.max(1.7, size / 300) * zs, TAIL = 13;
     for (L = 0; L < lanes.length; L++) {
       var ln = lanes[L]; n = ln.n;
       for (s = 0; s < ln.ships.length; s++) {
@@ -298,7 +303,7 @@
     g = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.35, cx, cy, R);
     g.addColorStop(0, 'rgba(3,8,20,0)');
     g.addColorStop(0.72, 'rgba(3,8,20,.12)');
-    g.addColorStop(1, 'rgba(3,8,20,.72)');
+    g.addColorStop(1, 'rgba(3,8,20,' + (zoom < 1.05 ? 0.72 : Math.max(0.34, 0.72 - (zoom - 1) * 0.5)) + ')');
     ctx.fillStyle = g;
     ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
@@ -317,20 +322,35 @@
   }
 
   // ── Motion ─────────────────────────────────────────────────────────────
+  // Everything the visitor does moves a target; the view eases towards it,
+  // so dragging, flicks, keys and zoom all glide instead of stepping.
+  var SPIN = 4.2;              // idle turn, degrees of longitude per second
+  var spin = SPIN, tilt = 0;   // current angular speeds, degrees per second
+  var lonTo = lon0, latTo = lat0;
   var visible = false, dragging = false, raf = 0, prev = 0, clock = 0;
-  var SPIN = 4.2; // degrees of longitude per second
+
+  function clampLat(v) { return Math.max(-60, Math.min(60, v)); }
   function frame(now) {
     raf = 0;
-    var dt = prev ? Math.min(0.1, (now - prev) / 1000) : 0;
+    var dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
     prev = now;
     clock += dt;
-    if (!dragging) lon0 += SPIN * dt;
+    if (!dragging) {
+      lonTo += spin * dt;
+      latTo = clampLat(latTo + tilt * dt);
+      spin += (SPIN - spin) * (1 - Math.exp(-dt * 2.2)); // a flick decays back to the idle turn
+      tilt *= Math.exp(-dt * 4);
+    }
+    var ease = 1 - Math.exp(-dt * (dragging ? 22 : 12));
+    lon0 += (lonTo - lon0) * ease;
+    lat0 += (latTo - lat0) * ease;
+    zoom += (zoomTo - zoom) * (1 - Math.exp(-dt * 9));
     lastT = clock;
     draw(clock);
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function wake() {
-    if (reduce) { draw(lastT); return; }
+    if (reduce) { lon0 = lonTo; lat0 = latTo; zoom = zoomTo; draw(lastT); return; }
     if (!raf && visible && !document.hidden) { prev = 0; raf = requestAnimationFrame(frame); }
   }
 
@@ -344,21 +364,88 @@
   resize();
   wake();
 
-  // drag to turn
-  var sx = 0, sy = 0, slon = 0, slat = 0;
+  // ── Interaction ────────────────────────────────────────────────────────
+  function degPerPx() { return 180 / (Math.PI * ((R * zoom) / dpr || 1)); }
+  function setZoom(z) { zoomTo = Math.max(1, Math.min(ZOOM_MAX, z)); wake(); }
+  function home() { setZoom(1); latTo = HOME_LAT; tilt = 0; spin = SPIN; wake(); }
+  function used() { el.classList.add('used'); }
+
+  // drag to rotate; a flick carries on
+  var lastX = 0, lastY = 0, lastAt = 0, vx = 0, vy = 0;
   canvas.addEventListener('pointerdown', function (e) {
-    dragging = true; sx = e.clientX; sy = e.clientY; slon = lon0; slat = lat0;
+    if (e.button) return;
+    dragging = true; lastX = e.clientX; lastY = e.clientY; lastAt = e.timeStamp; vx = vy = 0;
+    lonTo = lon0; latTo = lat0; // grab it exactly where it is
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     el.classList.add('dragging');
+    used();
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!dragging) return;
-    var k = 180 / (Math.PI * (R / dpr || 1));
-    lon0 = slon - (e.clientX - sx) * k;
-    lat0 = Math.max(-55, Math.min(55, slat + (e.clientY - sy) * k));
-    if (reduce || !raf) draw(lastT);
+    // use every sample the browser collected, not just the last one per frame
+    var list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    if (!list || !list.length) list = [e];
+    var k = degPerPx();
+    for (var i = 0; i < list.length; i++) {
+      var ev = list[i], dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+      var dt = Math.max(0.008, (ev.timeStamp - lastAt) / 1000);
+      lonTo -= dx * k;
+      latTo = clampLat(latTo + dy * k);
+      vx = vx * 0.7 + (-dx * k / dt) * 0.3; // smoothed pointer speed, degrees per second
+      vy = vy * 0.7 + (dy * k / dt) * 0.3;
+      lastX = ev.clientX; lastY = ev.clientY; lastAt = ev.timeStamp;
+    }
+    wake();
   });
-  function release() { dragging = false; el.classList.remove('dragging'); wake(); }
+  function release(e) {
+    if (!dragging) return;
+    dragging = false;
+    el.classList.remove('dragging');
+    if (!reduce && e && e.type === 'pointerup' && e.timeStamp - lastAt < 90) {
+      // carry a real flick on; a slow, deliberate drag just stops where it is put
+      if (Math.abs(vx) > 10) spin = Math.max(-120, Math.min(120, vx));
+      if (Math.abs(vy) > 10) tilt = Math.max(-55, Math.min(55, vy));
+    }
+    wake();
+  }
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
+
+  // trackpad pinch (arrives as ctrl + wheel); plain scrolling is left to the page
+  canvas.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    setZoom(zoomTo * Math.exp(-e.deltaY * 0.012));
+    used();
+  }, { passive: false });
+
+  canvas.addEventListener('dblclick', home);
+
+  // keyboard, when the globe has focus
+  canvas.addEventListener('keydown', function (e) {
+    var step = 14 / zoom, hit = true;
+    if (e.key === 'ArrowLeft') lonTo -= step;
+    else if (e.key === 'ArrowRight') lonTo += step;
+    else if (e.key === 'ArrowUp') latTo = clampLat(latTo + step);
+    else if (e.key === 'ArrowDown') latTo = clampLat(latTo - step);
+    else if (e.key === '+' || e.key === '=') setZoom(zoomTo * 1.35);
+    else if (e.key === '-' || e.key === '_') setZoom(zoomTo / 1.35);
+    else if (e.key === '0' || e.key === 'Home') home();
+    else hit = false;
+    if (!hit) return;
+    e.preventDefault();
+    used();
+    wake();
+  });
+
+  // on-screen controls
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-globe]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-globe');
+    if (act === 'in') setZoom(zoomTo * 1.45);
+    else if (act === 'out') setZoom(zoomTo / 1.45);
+    else home();
+    used();
+  });
 })();

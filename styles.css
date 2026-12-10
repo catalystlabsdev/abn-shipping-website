@@ -224,7 +224,7 @@ p { margin: 0; text-wrap: pretty; }
 .vessel h3 { font-size: clamp(32px, 3.8vw, 48px); font-weight: 500; letter-spacing: -0.03em; color: var(--navy); }
 .vessel p { color: var(--ink-2); font-size: 16px; max-width: 34ch; }
 .vessel-fig { display: grid; gap: 20px; min-width: 0; }
-.ship-wrap { display: grid; gap: 8px; }
+.ship-wrap { display: grid; gap: 8px; min-width: min(100%, 236px); }
 .ship { display: block; width: 100%; height: auto; color: var(--navy); overflow: visible; }
 .ruler { position: relative; height: 18px; border-top: 1px solid var(--ink-3); text-align: center; }
 .ruler::before, .ruler::after { content: ""; position: absolute; top: -5px; width: 1px; height: 9px; background: var(--ink-3); }
@@ -272,6 +272,22 @@ p { margin: 0; text-wrap: pretty; }
 .globe { grid-area: globe; position: relative; width: 100%; max-width: 660px; aspect-ratio: 1; justify-self: end; }
 .globe canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .globe.dragging canvas { cursor: grabbing; }
+.globe canvas:focus-visible { outline: 2px solid var(--wave); outline-offset: -6px; border-radius: 50%; }
+.globe-tools { position: absolute; top: 4%; right: 2%; display: grid; gap: 8px; }
+.globe-tools button {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: rgba(11, 31, 58, .7); color: #fff; border: 1px solid rgba(255, 255, 255, .28);
+  font-family: var(--mono); font-size: 18px; line-height: 1; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.globe-tools button:hover { border-color: var(--wave); background: var(--navy-3); transform: translateY(-1px); }
+.globe-tools svg { width: 16px; height: 16px; }
+.globe-hint { display: inline-flex; align-items: center; gap: 9px; color: var(--wave); }
+.globe-hint svg { width: 20px; height: 14px; animation: nudge 2.2s ease-in-out infinite; }
+.globe.used .globe-hint svg { animation: none; }
+.globe.used .globe-hint { color: rgba(255, 255, 255, .5); transition: color .6s ease; }
+@keyframes nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .globe-hint svg { animation: none; } }
 .globe-hud { position: absolute; left: 4%; right: 4%; bottom: 0; display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: rgba(255, 255, 255, .62); pointer-events: none; }
 .globe-hud .globe-pos { color: var(--wave); font-variant-numeric: tabular-nums; white-space: pre; }
 .lanes { grid-area: lanes; list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-dark); }
@@ -283,6 +299,10 @@ p { margin: 0; text-wrap: pretty; }
   .routes-grid { grid-template-columns: 1fr; grid-template-areas: "head" "globe" "lanes"; }
   .routes-head { padding-top: 0; }
   .globe { justify-self: center; max-width: 520px; }
+  .globe-tools { top: 0; right: 0; grid-auto-flow: column; gap: 6px; }
+  .globe-tools button { width: 32px; height: 32px; font-size: 16px; }
+  .globe-tools svg { width: 14px; height: 14px; }
+  .globe-hud { left: 0; right: 0; font-size: 10.5px; letter-spacing: .12em; }
 }
 @media (max-width: 860px) {
   .passage { --pad-top: 28px; }
@@ -332,11 +352,16 @@ p { margin: 0; text-wrap: pretty; }
 .footer ul a:hover { color: #fff; }
 .footer-legal { padding-top: 24px; display: grid; gap: 14px; font-size: 13px; color: rgba(255, 255, 255, .6); line-height: 1.6; }
 .footer-legal a { color: rgba(255, 255, 255, .75); }
-.footer-legal .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.footer-legal .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
 .footer-legal .mono { font-size: 11.5px; }
 .footer-legal .mono a { text-decoration: none; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .footer ul { gap: 2px; }
+  .footer ul a { display: inline-block; padding: 9px 0; }
+  .footer-legal .mono a { display: inline-block; padding: 10px 0; }
+}
 
 /* ── Reveal ────────────────────────────────────────────── */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
