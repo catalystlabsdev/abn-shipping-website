@@ -8,11 +8,12 @@ It is a single page with no build step. Edit the files at the repo root directly
 
 - `index.html` — the page.
 - `styles.css` — all styling.
-- `script.js` — page behaviour.
+- `script.js` — page behaviour (nav, ticker prices, reveal).
 - `404.html` — not-found page.
 - `assets/logo/` — ABN logo files.
 - `assets/fonts/` — Satoshi and General Sans (Fontshare licence). JetBrains Mono is loaded from Google Fonts.
-- `assets/img/` — hero and band photos of the crude tanker Strymon by Simon Tomson (Geograph / Wikimedia Commons, CC BY-SA 2.0), cropped and colour-graded to navy; credited in the page footer. Keep the credit if you keep the photos.
+- `assets/img/` — hero (`hero-2000.jpg`, `hero-1100.jpg`) and quote-band (`band-1600.jpg`) photographs. Both are U.S. Navy public-domain images (DoD DN-SC-93-05667 and DN-SN-88-10144, via Wikimedia Commons), cropped, colour-graded and with the ship names retouched out. No credit is required.
+- `hero.js` — animates the sea in the hero so the tanker reads as under way. The ship outline it masks is traced for `hero-2000.jpg`; replace the photo and the outline needs redrawing.
 
 ## Ticker prices
 
