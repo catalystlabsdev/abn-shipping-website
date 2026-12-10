@@ -14,6 +14,16 @@ It is a single page with no build step. Edit the files at the repo root directly
 - `assets/fonts/` — Satoshi and General Sans (Fontshare licence). JetBrains Mono is loaded from Google Fonts.
 - `assets/img/` — hero and band photos of the crude tanker Strymon by Simon Tomson (Geograph / Wikimedia Commons, CC BY-SA 2.0), cropped and colour-graded to navy; credited in the page footer. Keep the credit if you keep the photos.
 
+## Ticker prices
+
+The crude and gas prices in the hero ticker come from `data/prices.json`. Refresh it with:
+
+```bash
+python3 tools/update_prices.py
+```
+
+It pulls EIA daily spot prices (Brent, WTI, Henry Hub) and the IMF monthly Dubai average from FRED, with no API key. The page hides any daily price older than 10 days, so a stale file never shows old numbers.
+
 ## Local preview
 
 ```bash

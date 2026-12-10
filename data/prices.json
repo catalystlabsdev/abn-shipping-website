@@ -1,0 +1,46 @@
+{
+  "source": "U.S. EIA and IMF, via FRED (Federal Reserve Bank of St. Louis)",
+  "fetched": "2026-12-10",
+  "items": [
+    {
+      "key": "brent",
+      "label": "BRENT CRUDE",
+      "value": 101.36,
+      "unit": "BBL",
+      "date": "2026-12-08",
+      "freq": "daily",
+      "publisher": "EIA",
+      "series": "DCOILBRENTEU"
+    },
+    {
+      "key": "wti",
+      "label": "WTI CRUDE",
+      "value": 84.21,
+      "unit": "BBL",
+      "date": "2026-12-08",
+      "freq": "daily",
+      "publisher": "EIA",
+      "series": "DCOILWTICO"
+    },
+    {
+      "key": "dubai",
+      "label": "DUBAI CRUDE",
+      "value": 111.18,
+      "unit": "BBL",
+      "date": "2026-10-01",
+      "freq": "monthly",
+      "publisher": "IMF",
+      "series": "POILDUBUSDM"
+    },
+    {
+      "key": "henryhub",
+      "label": "NATURAL GAS",
+      "value": 3.09,
+      "unit": "MMBTU",
+      "date": "2026-12-08",
+      "freq": "daily",
+      "publisher": "EIA",
+      "series": "DHHNGSP"
+    }
+  ]
+}

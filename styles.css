@@ -179,7 +179,7 @@ p { margin: 0; text-wrap: pretty; }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--go); margin-right: 8px; box-shadow: 0 0 0 0 rgba(124, 224, 124, .6); animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(124, 224, 124, .6); } 70% { box-shadow: 0 0 0 7px rgba(124, 224, 124, 0); } 100% { box-shadow: 0 0 0 0 rgba(124, 224, 124, 0); } }
 .ticker { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.ticker-track { display: flex; width: max-content; animation: ticker 44s linear infinite; }
+.ticker-track { display: flex; width: max-content; animation: ticker 64s linear infinite; }
 .ticker-set { display: flex; }
 .ticker-set span { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; padding: 14px 28px; white-space: nowrap; color: rgba(255, 255, 255, .8); }
 .ticker-set span b { color: #fff; font-weight: 600; }
