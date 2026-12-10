@@ -264,9 +264,23 @@
   <!-- Routes -->
   <section class="section dark" id="routes">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Routes</p>
-        <h2>Any two ports. Any ocean.</h2>
+      <div class="routes-grid">
+        <div class="routes-head reveal">
+          <p class="eyebrow">Routes</p>
+          <h2>Any two ports. Any ocean.</h2>
+        </div>
+        <div class="globe reveal">
+          <canvas role="img" aria-label="Globe at night, turning slowly, with vessels under way on the main sea lanes of the Atlantic, Indian and Pacific oceans"></canvas>
+          <div class="globe-hud" aria-hidden="true">
+            <span><span class="dot"></span>MAIN SEA LANES</span>
+            <span class="globe-pos"></span>
+          </div>
+        </div>
+        <ul class="lanes reveal">
+          <li><span class="n">CRUDE · LONG HAUL</span><b>Gulf to Far East</b><span class="d">Out through Hormuz. East through Malacca.</span></li>
+          <li><span class="n">OIL AND CARGO</span><b>Gulf to Southeast Asia</b><span class="d">Across the Indian Ocean.</span></li>
+          <li><span class="n">ANYWHERE ELSE</span><b>Name the ports</b><span class="d">Atlantic, Indian, Pacific.</span></li>
+        </ul>
       </div>
 
       <div class="passage reveal">
@@ -282,24 +296,6 @@
           <li><b>South China Sea</b><span>Northbound</span></li>
           <li class="port"><b>Discharge port</b><span>Far East</span></li>
         </ol>
-      </div>
-
-      <div class="cols-3 lanes">
-        <div class="card reveal">
-          <div class="n">CRUDE · LONG HAUL</div>
-          <h3>Gulf to Far East</h3>
-          <p>Out through Hormuz. East through Malacca.</p>
-        </div>
-        <div class="card reveal">
-          <div class="n">OIL AND CARGO</div>
-          <h3>Gulf to Southeast Asia</h3>
-          <p>Across the Indian Ocean.</p>
-        </div>
-        <div class="card reveal">
-          <div class="n">ANYWHERE ELSE</div>
-          <h3>Name the ports</h3>
-          <p>Atlantic, Indian, Pacific.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -436,5 +432,6 @@
 </footer>
 <script src="script.js" defer></script>
 <script src="hero.js" defer></script>
+<script src="globe.js" defer></script>
 </body>
 </html>
