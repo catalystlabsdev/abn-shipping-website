@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ABN Worldwide">
+  <defs>
+    <clipPath id="hi"><rect width="302" height="64"/></clipPath>
+    <clipPath id="lo"><rect y="70" width="302" height="30"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#0b1f3a"/>
+  <g transform="translate(90 201) scale(1.1)" fill-rule="evenodd">
+    <path clip-path="url(#hi)" fill="#fff" d="M0 100 37 0H67L104 100H75L68.3 82H35.7L29 100ZM52 38 60.2 60H43.8ZM110 0H160C178 0 190 10 190 26 190 36 185 44 176 48 187 52 194 61 194 73 194 90 181 100 162 100H110ZM138 22H156C160.5 22 163 25 163 30 163 35 160.5 38.5 156 38.5H138ZM138 59H158C163 59 166 62.5 166 68 166 74 163 78 158 78H138ZM206 0H236L274 58V0H302V100H272L234 42V100H206Z"/>
+    <path clip-path="url(#lo)" fill="#9fd0ff" d="M0 100 37 0H67L104 100H75L68.3 82H35.7L29 100ZM52 38 60.2 60H43.8ZM110 0H160C178 0 190 10 190 26 190 36 185 44 176 48 187 52 194 61 194 73 194 90 181 100 162 100H110ZM138 22H156C160.5 22 163 25 163 30 163 35 160.5 38.5 156 38.5H138ZM138 59H158C163 59 166 62.5 166 68 166 74 163 78 158 78H138ZM206 0H236L274 58V0H302V100H272L234 42V100H206Z"/>
+  </g>
+</svg>

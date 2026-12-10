@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABN Worldwide — Crude oil and cargo shipping</title>
+  <meta name="description" content="ABN Worldwide moves crude oil and cargo across oceans. VLCC and Suezmax tankers, and the crews who sail them. Any two ports. Any ocean." />
+  <link rel="canonical" href="https://abnworldwideventures.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ABN Worldwide" />
+  <meta property="og:title" content="ABN Worldwide — We move oil across oceans" />
+  <meta property="og:description" content="VLCC and Suezmax tankers, and the crews who sail them. Any two ports. Any ocean." />
+  <meta property="og:url" content="https://abnworldwideventures.com/" />
+  <meta property="og:image" content="https://abnworldwideventures.com/assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Logo artwork, defined once and reused. The letters are painted like a hull:
+     topsides above the waterline, boot-topping below. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="abn-letters" fill-rule="evenodd" d="M0 100 37 0H67L104 100H75L68.3 82H35.7L29 100ZM52 38 60.2 60H43.8ZM110 0H160C178 0 190 10 190 26 190 36 185 44 176 48 187 52 194 61 194 73 194 90 181 100 162 100H110ZM138 22H156C160.5 22 163 25 163 30 163 35 160.5 38.5 156 38.5H138ZM138 59H158C163 59 166 62.5 166 68 166 74 163 78 158 78H138ZM206 0H236L274 58V0H302V100H272L234 42V100H206Z"/>
+    <clipPath id="abn-hi"><rect width="302" height="64"/></clipPath>
+    <clipPath id="abn-lo"><rect y="70" width="302" height="30"/></clipPath>
+  </defs>
+</svg>
+
+<header class="nav on-dark">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="ABN Worldwide home">
+      <svg class="abn" viewBox="0 0 302 100" aria-hidden="true"><use href="#abn-letters" clip-path="url(#abn-hi)"/><use class="lo" href="#abn-letters" clip-path="url(#abn-lo)"/></svg>
+      <span class="ww">Worldwide</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">Company</a></li>
+        <li><a href="#fleet">Vessels</a></li>
+        <li><a href="#routes">Routes</a></li>
+        <li><a href="#voyage">How it works</a></li>
+        <li><a href="#crew">Crew</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#contact">Move your cargo</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <ul>
+      <li><a href="#about">Company</a></li>
+      <li><a href="#fleet">Vessels</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#voyage">How it works</a></li>
+      <li><a href="#crew">Crew</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">Move your cargo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/img/hero-1100.jpg" />
+        <img src="assets/img/hero-2000.jpg" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-chart" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1">
+        <g stroke-dasharray="2 6">
+          <path d="M0 225H1440M0 450H1440M0 675H1440"/>
+          <path d="M360 0V900M720 0V900M1080 0V900"/>
+        </g>
+        <g stroke="rgba(255,255,255,.6)">
+          <path d="M0 225h14M0 450h14M0 675h14M1426 225h14M1426 450h14M1426 675h14"/>
+          <path d="M360 0v14M720 0v14M1080 0v14M360 886v14M720 886v14M1080 886v14"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="container">
+        <p class="eyebrow">Crude oil · Cargo · Worldwide</p>
+        <h1>We move oil across oceans.</h1>
+        <p class="lede">VLCC and Suezmax tankers, and the crews who sail them. Name the cargo and two ports.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Move your cargo <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-outline" href="#fleet">The vessels</a>
+        </div>
+      </div>
+    </div>
+    <div class="voyage-strip" aria-label="What we move and where">
+      <div class="container">
+        <div class="tag"><span class="dot"></span>AT SEA</div>
+        <div class="ticker">
+          <div class="ticker-track">
+            <div class="ticker-set">
+              <span>CARGO <b>CRUDE OIL</b></span>
+              <span>TANKERS <b>VLCC · SUEZMAX</b></span>
+              <span>PARCELS <b>1M TO 2M BARRELS</b></span>
+              <span>ARABIAN GULF <b>→ FAR EAST</b></span>
+              <span>IRAQ <b>→ CHINA</b></span>
+              <span>DUBAI <b>→ INDONESIA</b></span>
+              <span>ALSO <b>DRY AND GENERAL CARGO</b></span>
+              <span>OCEANS <b>ATLANTIC · INDIAN · PACIFIC</b></span>
+            </div>
+            <div class="ticker-set" aria-hidden="true">
+              <span>CARGO <b>CRUDE OIL</b></span>
+              <span>TANKERS <b>VLCC · SUEZMAX</b></span>
+              <span>PARCELS <b>1M TO 2M BARRELS</b></span>
+              <span>ARABIAN GULF <b>→ FAR EAST</b></span>
+              <span>IRAQ <b>→ CHINA</b></span>
+              <span>DUBAI <b>→ INDONESIA</b></span>
+              <span>ALSO <b>DRY AND GENERAL CARGO</b></span>
+              <span>OCEANS <b>ATLANTIC · INDIAN · PACIFIC</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="waterline on-dark" aria-hidden="true"></div>
+
+  <!-- Stats -->
+  <section class="section-tight">
+    <div class="container reveal">
+      <div class="stats">
+        <div class="stat"><div class="v">2M<small>BBL</small></div><div class="l">One VLCC cargo</div></div>
+        <div class="stat"><div class="v">1M<small>BBL</small></div><div class="l">One Suezmax cargo</div></div>
+        <div class="stat"><div class="v">330<small>M</small></div><div class="l">A VLCC, bow to stern</div></div>
+        <div class="stat"><div class="v">&gt;80%</div><div class="l">Of world trade moves by sea</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company -->
+  <section class="section paper-2" id="about">
+    <div class="container split">
+      <div class="sticky reveal">
+        <p class="eyebrow">The company</p>
+        <h2 style="margin-top:14px">Run by seafarers.</h2>
+      </div>
+      <div class="reveal" style="display:grid;gap:22px">
+        <p class="lede">Captains, navigators, engineers and sailors. We take the ship from the load terminal to the discharge port.</p>
+        <p class="lede">Two million barrels, Iraq to China? One call.</p>
+        <div class="row-pills" style="margin-top:6px">
+          <span class="pill">Crude oil</span>
+          <span class="pill">VLCC</span>
+          <span class="pill">Suezmax</span>
+          <span class="pill">Cargo</span>
+          <span class="pill">Port to port</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vessels -->
+  <section class="section" id="fleet">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The vessels</p>
+        <h2>We run the big ones.</h2>
+        <p class="lede">Drawn to scale.</p>
+      </div>
+      <div class="fleet reveal">
+
+        <div class="vessel">
+          <div class="vessel-copy">
+            <div class="k">01 · CRUDE TANKER</div>
+            <h3>VLCC</h3>
+            <p>Very Large Crude Carrier. Two million barrels, long haul.</p>
+          </div>
+          <div class="vessel-fig">
+            <div class="ship-wrap" style="width:100%">
+              <svg class="ship" viewBox="0 0 400 64" role="img" aria-label="Side profile of a VLCC tanker">
+                <path d="M6 34h388l-9 14c-3 5-8 8-14 8H20c-7 0-12-4-13-11z" fill="currentColor"/>
+                <path d="M362 34l3-6h30l-1 6zM30 34V14h34v20zM26 14V9h42v5zM14 34V18h10v16zM206 34V22h12v12z" fill="currentColor"/>
+                <path d="M47 9V1M43 4h8M130 30v-8M290 30v-8M350 30v-10M212 22V12l22 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M74 30h284" stroke="currentColor" stroke-width="2"/>
+                <path d="M74 32h284" stroke="currentColor" stroke-width="4" stroke-dasharray="1.5 14"/>
+                <path d="M34 19h26M34 24h26M34 29h26" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2.2" opacity=".7"/>
+                <path d="M9 47h377" stroke="#9fd0ff" stroke-width="2.2"/>
+              </svg>
+              <div class="ruler"><span>≈ 330 M</span></div>
+            </div>
+            <div class="specs">
+              <span>CARGO <b>≈ 2,000,000 BBL</b></span>
+              <span>DEADWEIGHT <b>≈ 300,000 T</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vessel">
+          <div class="vessel-copy">
+            <div class="k">02 · CRUDE TANKER</div>
+            <h3>Suezmax</h3>
+            <p>One million barrels. The largest tanker through Suez, fully laden.</p>
+          </div>
+          <div class="vessel-fig">
+            <div class="ship-wrap" style="width:83%">
+              <svg class="ship" viewBox="0 0 400 64" role="img" aria-label="Side profile of a Suezmax tanker">
+                <path d="M6 34h388l-9 14c-3 5-8 8-14 8H20c-7 0-12-4-13-11z" fill="currentColor"/>
+                <path d="M362 34l3-6h30l-1 6zM30 34V14h34v20zM26 14V9h42v5zM14 34V18h10v16zM206 34V22h12v12z" fill="currentColor"/>
+                <path d="M47 9V1M43 4h8M130 30v-8M290 30v-8M350 30v-10M212 22V12l22 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M74 30h284" stroke="currentColor" stroke-width="2"/>
+                <path d="M74 32h284" stroke="currentColor" stroke-width="4" stroke-dasharray="1.5 14"/>
+                <path d="M34 19h26M34 24h26M34 29h26" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2.2" opacity=".7"/>
+                <path d="M9 47h377" stroke="#9fd0ff" stroke-width="2.2"/>
+              </svg>
+              <div class="ruler"><span>≈ 275 M</span></div>
+            </div>
+            <div class="specs">
+              <span>CARGO <b>≈ 1,000,000 BBL</b></span>
+              <span>DEADWEIGHT <b>≈ 160,000 T</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vessel">
+          <div class="vessel-copy">
+            <div class="k">03 · CARGO</div>
+            <h3>Cargo ships</h3>
+            <p>When the cargo is not oil.</p>
+          </div>
+          <div class="vessel-fig">
+            <div class="ship-wrap" style="width:56%">
+              <svg class="ship" viewBox="0 0 400 64" role="img" aria-label="Side profile of a cargo ship">
+                <path d="M6 34h388l-9 14c-3 5-8 8-14 8H20c-7 0-12-4-13-11z" fill="currentColor"/>
+                <path d="M30 34V8h30v26zM26 8V3h38v5zM12 34V16h11v18z" fill="currentColor"/>
+                <path d="M36 13h18M36 19h18M36 25h18" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity=".7"/>
+                <path d="M74 34V16h30v18zM142 34V12h30v22zM244 34V14h30v20zM312 34V18h30v16z" fill="#6586ea"/>
+                <path d="M108 34V12h30v22zM210 34V18h30v16zM346 34V22h26v12z" fill="#9fd0ff"/>
+                <path d="M176 34V16h30v18zM278 34V12h30v22z" fill="currentColor" opacity=".55"/>
+                <path d="M9 47h377" stroke="#9fd0ff" stroke-width="3"/>
+              </svg>
+              <div class="ruler"><span>SIZED TO THE CARGO</span></div>
+            </div>
+            <div class="specs">
+              <span>CARGO <b>DRY · GENERAL</b></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="fineprint reveal">Figures are typical for the class.</p>
+    </div>
+  </section>
+
+  <!-- Routes -->
+  <section class="section dark" id="routes">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Routes</p>
+        <h2>Any two ports. Any ocean.</h2>
+      </div>
+
+      <div class="passage reveal">
+        <div class="passage-head">
+          <span class="tagline"><span class="dot"></span>PASSAGE PLAN</span>
+          <span class="meta">BASRAH → NINGBO · VLCC · 2M BBL CRUDE</span>
+        </div>
+        <ol class="legs">
+          <li class="port"><b>Basrah</b><span>Iraq · load</span></li>
+          <li><b>Strait of Hormuz</b><span>Gulf exit</span></li>
+          <li><b>Arabian Sea</b><span>Open ocean</span></li>
+          <li><b>Strait of Malacca</b><span>Eastbound</span></li>
+          <li><b>South China Sea</b><span>Northbound</span></li>
+          <li class="port"><b>Ningbo</b><span>China · discharge</span></li>
+        </ol>
+      </div>
+
+      <div class="cols-3 lanes">
+        <div class="card reveal">
+          <div class="n">GULF → FAR EAST</div>
+          <h3>Iraq to China</h3>
+          <p>Out through Hormuz. East through Malacca.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">GULF → SOUTHEAST ASIA</div>
+          <h3>Dubai to Indonesia</h3>
+          <p>Across the Indian Ocean.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">ANYWHERE ELSE</div>
+          <h3>Name the ports</h3>
+          <p>Atlantic, Indian, Pacific.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="voyage">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps. Port to port.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="k">STEP 1</div><h3>You name the cargo</h3><p>Cargo, quantity, two ports, dates.</p></div>
+        <div class="step reveal"><div class="k">STEP 2</div><h3>We fix the vessel</h3><p>The right ship. The right crew.</p></div>
+        <div class="step reveal"><div class="k">STEP 3</div><h3>We load and sail</h3><p>Weather, draft, traffic. Planned.</p></div>
+        <div class="step reveal"><div class="k">STEP 4</div><h3>We deliver</h3><p>Cargo discharged. Papers closed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crew -->
+  <section class="section paper-2" id="crew">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The crew</p>
+        <h2>Ships do not sail themselves.</h2>
+      </div>
+      <div class="cols-3">
+        <div class="card reveal">
+          <div class="n">ON THE BRIDGE</div>
+          <h3>Captains</h3>
+          <p>In command of the ship, the crew and the cargo.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">ON THE CHART</div>
+          <h3>Navigators</h3>
+          <p>Straits, shipping lanes, open ocean. Day and night.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">ON DECK AND BELOW</div>
+          <h3>Sailors and engineers</h3>
+          <p>Load it. Secure it. Keep the engines turning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo band -->
+  <section class="photo-band">
+    <img src="assets/img/hero-1100.jpg" alt="" loading="lazy" decoding="async" />
+    <div class="container">
+      <blockquote>Two million barrels. One ship. Someone has to sail it.</blockquote>
+      <cite>We do</cite>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-band cta-navy reveal">
+        <div style="display:grid;gap:18px">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Have cargo to move?</h2>
+          <p class="lede">Send us five things. We come back with a vessel.</p>
+          <div class="row-pills">
+            <span class="pill">Cargo</span>
+            <span class="pill">Quantity</span>
+            <span class="pill">Load port</span>
+            <span class="pill">Discharge port</span>
+            <span class="pill">Dates</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:info@abnworldwideventures.com?subject=Cargo%20enquiry">info@abnworldwideventures.com <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo logo-stacked" aria-label="ABN Worldwide home">
+          <svg viewBox="0 0 302 143" aria-hidden="true">
+            <use href="#abn-letters" clip-path="url(#abn-hi)"/><use class="lo" href="#abn-letters" clip-path="url(#abn-lo)"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.8">
+              <path transform="translate(2 120) scale(2.2)" d="M0 0 2 10 4 1.5 6 10 8 0"/>
+              <ellipse transform="translate(40.6 120) scale(2.2)" cx="4" cy="5" rx="4" ry="5"/>
+              <path transform="translate(79.25 120) scale(2.2)" d="M0 10V0H4.2A2.8 2.8 0 0 1 4.2 5.6H0M3.8 5.6 7 10"/>
+              <path transform="translate(115.7 120) scale(2.2)" d="M0 0V10H6"/>
+              <path transform="translate(149.9 120) scale(2.2)" d="M0 0H3A5 5 0 0 1 3 10H0Z"/>
+              <path transform="translate(188.5 120) scale(2.2)" d="M0 0 2 10 4 1.5 6 10 8 0"/>
+              <path transform="translate(227.15 120) scale(2.2)" d="M0 0V10"/>
+              <path transform="translate(248.2 120) scale(2.2)" d="M0 0H3A5 5 0 0 1 3 10H0Z"/>
+              <path transform="translate(286.8 120) scale(2.2)" d="M6 0H0V10H6M0 5H5"/>
+            </g>
+          </svg>
+        </a>
+        <p class="tag">Crude oil and cargo. Port to port. Any ocean.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#fleet">Vessels</a></li>
+          <li><a href="#crew">Crew</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Voyages</h4>
+        <ul>
+          <li><a href="#routes">Routes</a></li>
+          <li><a href="#voyage">How it works</a></li>
+          <li><a href="#contact">Move your cargo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@abnworldwideventures.com">info@abnworldwideventures.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p class="sources">World trade by sea: UNCTAD, <a href="https://unctad.org/system/files/official-document/rmt2025ch1_en.pdf" rel="noopener">Review of Maritime Transport 2025</a> · Vessel figures are typical for the class · Photograph: "Aerial photograph of a cargo ship, Mar Caribe, Venezuela" by <a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_a_cargo_ship.jpg" rel="noopener">Wilfredor</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped and colour-graded · Typefaces: Satoshi and General Sans (Indian Type Foundry), JetBrains Mono (JetBrains)</p>
+      <div class="row">
+        <span class="mono">© 2026 ABN WORLDWIDE VENTURES</span>
+        <span class="mono"><a href="#top">BACK TO TOP ↑</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
