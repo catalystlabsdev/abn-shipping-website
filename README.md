@@ -24,6 +24,8 @@ The crude and gas prices in the hero ticker come from `data/prices.json`. Refres
 python3 tools/update_prices.py
 ```
 
+The `Refresh prices` workflow (`.github/workflows/prices.yml`) runs that script at 06:20 UTC, Monday to Saturday, commits the file when a value has changed and asks Pages to rebuild. Pull before you push, since it commits to `main`.
+
 It pulls EIA daily spot prices (Brent, WTI, Henry Hub) and the IMF monthly Dubai average from FRED, with no API key. The page hides any daily price older than 10 days, so a stale file never shows old numbers.
 
 ## Local preview
