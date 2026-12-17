@@ -1,13 +1,13 @@
 {
   "source": "U.S. EIA and IMF, via FRED (Federal Reserve Bank of St. Louis)",
-  "fetched": "2026-12-10",
+  "fetched": "2026-12-17",
   "items": [
     {
       "key": "brent",
       "label": "BRENT CRUDE",
-      "value": 101.36,
+      "value": 83.33,
       "unit": "BBL",
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "freq": "daily",
       "publisher": "EIA",
       "series": "DCOILBRENTEU"
@@ -15,9 +15,9 @@
     {
       "key": "wti",
       "label": "WTI CRUDE",
-      "value": 84.21,
+      "value": 77.73,
       "unit": "BBL",
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "freq": "daily",
       "publisher": "EIA",
       "series": "DCOILWTICO"
@@ -35,9 +35,9 @@
     {
       "key": "henryhub",
       "label": "NATURAL GAS",
-      "value": 3.09,
+      "value": 3.29,
       "unit": "MMBTU",
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "freq": "daily",
       "publisher": "EIA",
       "series": "DHHNGSP"
