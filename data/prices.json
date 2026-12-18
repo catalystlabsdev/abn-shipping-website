@@ -1,6 +1,6 @@
 {
   "source": "U.S. EIA and IMF, via FRED (Federal Reserve Bank of St. Louis)",
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "items": [
     {
       "key": "brent",
@@ -25,9 +25,9 @@
     {
       "key": "dubai",
       "label": "DUBAI CRUDE",
-      "value": 111.18,
+      "value": 91.4,
       "unit": "BBL",
-      "date": "2026-10-01",
+      "date": "2026-11-01",
       "freq": "monthly",
       "publisher": "IMF",
       "series": "POILDUBUSDM"
